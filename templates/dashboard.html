@@ -1,0 +1,35 @@
+{% extends 'layout/base_menu.html' %}
+
+{% block titulo_aba %}{{ titulo }}{% endblock %}
+
+{% block conteudo %}
+  <h1>{{ titulo }}</h1>
+  <p class="lead">O Flask está conectado ao banco <strong>lojaroupa</strong>.</p>
+
+  <div class="row g-3">
+    <div class="col-sm-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <p class="display-5 mb-0">{{ total_perfis }}</p>
+          <p class="text-body-secondary mb-0">perfis</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <p class="display-5 mb-0">{{ total_usuarios }}</p>
+          <p class="text-body-secondary mb-0">usuários</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <p class="display-5 mb-0">{{ total_produtos }}</p>
+          <p class="text-body-secondary mb-0">produtos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
