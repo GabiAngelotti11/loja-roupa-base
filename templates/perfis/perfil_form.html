@@ -7,10 +7,19 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-6">
+        <div class="card-header bg-primary text-white fw-bold">
+            {{'Editar Perfil' if acao == 'editar' else 'Cadastro de Perfil'}}
+        </div>
         <div class="card">
             <div class="card-body">
+                
+                {% if acao == 'editar' %}
+                    {% set destino = url_for('editar_perfil', id_perfil=id_perfil )%}
+                {% else %}
+                    {% set destino = url_for('editar_perfil' )%}
+                {% endif %}
 
-                <form action="{{ url_for('inserir_perfil') }}" method="post">
+                <form action="{{ destino }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="mb-3">
                         <label for="nome" class="form-label">Nome do perfil</label>
@@ -19,9 +28,9 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="descricao" class="form-label">Descrição (opcional)</label>
+                        <label for="descricao" class="form-label">Descrição</label>
                         <input type="text" class="form-control" id="descricao" name="descricao"
-                            placeholder="Ex.: Acesso total ao sistema" value="{{ descricao or '' }}" maxlength="255">
+                            placeholder="Ex.: Acesso total ao sistema" value="{{ descricao }}" maxlength="255">
                             <!-- ADICIONAR or '' EM TODO CAMPO QUE NÃO É OBRIGATÓRIO -->
                     </div>
 
